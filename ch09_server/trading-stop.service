@@ -1,0 +1,8 @@
+# Chapter 9 절 03 — 중지용 서비스 (trading-stop.timer가 부른다)
+# 위치: /etc/systemd/system/trading-stop.service
+[Unit]
+Description=trading 서비스 중지
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl stop trading.service

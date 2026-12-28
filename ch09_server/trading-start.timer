@@ -1,0 +1,18 @@
+# Chapter 9 절 03 — systemd 타이머 (시작)
+# 프롬프트: "systemd 타이머로 평일 8시에 trading 서비스 시작하고, 20시에 중지하는 설정 만들어줘."
+# 위치: /etc/systemd/system/trading-start.timer  → trading.service를 평일 08:00에 시작
+# 타이머로 켜고 끌 때는 trading.service의 'enable'(부팅 시 자동 시작)은 하지 않는다:
+#   sudo systemctl disable trading
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now trading-start.timer trading-stop.timer
+#   systemctl list-timers        ← 다음 실행 시각 확인
+[Unit]
+Description=평일 08:00 조건 지켜보기 시작
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08:00:00
+Persistent=true
+Unit=trading.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,22 @@
+# Chapter 9 절 03 — systemd 서비스 (본문 그대로)
+# 위치: /etc/systemd/system/trading.service   '본인계정'을 내 계정 이름으로 바꾼다.
+# 등록: sudo systemctl daemon-reload && sudo systemctl enable trading && sudo systemctl start trading
+# 상태: sudo systemctl status trading     로그: sudo journalctl -u trading -f
+[Unit]
+Description=Trading main.py
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=본인계정
+WorkingDirectory=/home/본인계정/trading
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/본인계정/trading/.venv/bin/python /home/본인계정/trading/main.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/home/본인계정/trading/trading.log
+StandardError=append:/home/본인계정/trading/trading.log
+
+[Install]
+WantedBy=multi-user.target

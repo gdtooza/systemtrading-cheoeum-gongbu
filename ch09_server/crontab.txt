@@ -1,0 +1,6 @@
+# 부록 D 100번 — 크론탭 버전 (systemd 대신 쓰고 싶을 때)
+# "크론탭으로 평일 8시에 /home/본인계정/trading/main.py 실행하고, 20시에 종료하는 설정 알려줘."
+# 등록: crontab -e  에 아래 두 줄을 붙여 넣는다. (분 시 일 월 요일)
+# 끌 때 파일의 전체 경로로 찾으므로, 켤 때도 전체 경로로 적는다.
+0 8 * * 1-5  cd /home/본인계정/trading && .venv/bin/python /home/본인계정/trading/main.py >> trading.log 2>&1
+0 20 * * 1-5 pkill -f "/home/본인계정/trading/main.py"

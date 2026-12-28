@@ -1,0 +1,15 @@
+# 이 책의 예제를 돌리는 데 필요한 라이브러리
+# 설치: pip install -r requirements.txt   (또는 Cursor 에이전트에게 "requirements.txt 설치해줘")
+pandas>=2.0
+numpy
+yfinance>=0.2.40
+matplotlib
+requests
+python-dotenv
+streamlit>=1.56
+jinja2                # 웹 화면 표 색칠 (pandas Styler)
+plotly                # 웹 화면 캔들 차트 (지표 차트)
+websockets>=12.0
+lxml                  # pandas.read_html (S&P500 목록)
+finance-datareader    # Ch7 성장주 스크리너 — 국내 종목 목록
+opendartreader        # Ch7 성장주 스크리너 — 국내 재무제표

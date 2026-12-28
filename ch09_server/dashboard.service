@@ -1,0 +1,23 @@
+# Chapter 9 절 04 — 대시보드를 서버에서 항상 켜 두기
+# 프롬프트: "dashboard.py를 서버에서 항상 켜져 있게 systemd 서비스로 등록하는 설정 만들어줘. 포트는 8501."
+# 위치: /etc/systemd/system/dashboard.service   '본인계정'을 바꾼다.
+# 등록: sudo systemctl daemon-reload && sudo systemctl enable --now dashboard
+# SSH 창을 닫아도 대시보드는 계속 떠 있다. 서버가 재부팅돼도 다시 켜진다.
+#
+# --server.address=127.0.0.1 : 서버 밖에서는 직접 못 들어온다(가장 안전 — SSH 터널로 본다).
+#   밖에서 바로 열고 싶으면 0.0.0.0으로 바꾸고, 방화벽은 내 IP만 허용 + .env에 DASHBOARD_PASSWORD를 꼭 넣는다.
+[Unit]
+Description=Trading dashboard (Streamlit)
+After=network-online.target
+
+[Service]
+Type=simple
+User=본인계정
+WorkingDirectory=/home/본인계정/trading
+Environment=RUN_MODE=server
+ExecStart=/home/본인계정/trading/.venv/bin/streamlit run dashboard.py --server.port=8501 --server.address=127.0.0.1 --server.headless=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,33 @@
+# 대시보드 테마 — 네이버페이 증권처럼 흰 바탕, 초록 포인트, 연회색 테두리
+# streamlit run dashboard.py 를 trading 폴더에서 실행해야 이 설정을 읽는다.
+# 테마로 안 되는 세부(카드, 표, 상승·하락 색)는 theme.py의 CSS가 맡는다.
+# 이 PC에서만 접속된다. 같은 와이파이의 다른 사람은 못 들어온다.
+# 서버에서 밖으로 열 때는 ch09_server의 서비스 파일 옵션(--server.address)이 이 값보다 우선한다.
+[server]
+address = "127.0.0.1"
+
+[theme]
+base = "light"
+primaryColor = "#03C75A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F6F8"
+textColor = "#1E1E23"
+linkColor = "#03C75A"
+font = "Pretendard:https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+baseFontSize = 14
+headingFontSizes = ["1.6rem", "1.2rem", "1.05rem"]
+headingFontWeights = [800, 700, 700]
+metricValueFontSize = "1.5rem"
+metricValueFontWeight = 700
+baseRadius = "10px"
+buttonRadius = "8px"
+borderColor = "#E5E8EB"
+dataframeBorderColor = "#EEF0F2"
+dataframeHeaderBackgroundColor = "#F7F8FA"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#03C75A", "#1B6CE3", "#E5282E", "#F59E0B", "#8B5CF6", "#14B8A6", "#6B7280"]
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F6F8"

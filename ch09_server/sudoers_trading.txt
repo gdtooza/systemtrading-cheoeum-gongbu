@@ -1,0 +1,4 @@
+# 대시보드의 '조건 지켜보기 시작·중지' 버튼이 trading 서비스만 켜고 끌 수 있게 허락하는 설정 (서버 모드)
+# 등록: sudo visudo -f /etc/sudoers.d/trading   을 열고 아래 한 줄을 붙여 넣는다. '본인계정'을 바꾼다.
+# 이 두 명령 말고는 비밀번호 없이 못 쓴다. (systemctl 경로는 'which systemctl'로 확인)
+본인계정 ALL=(root) NOPASSWD: /usr/bin/systemctl start trading, /usr/bin/systemctl stop trading

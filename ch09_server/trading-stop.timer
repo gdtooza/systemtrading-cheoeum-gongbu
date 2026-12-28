@@ -1,0 +1,12 @@
+# Chapter 9 절 03 — systemd 타이머 (중지)
+# 위치: /etc/systemd/system/trading-stop.timer  → 평일 20:00에 trading-stop.service 실행
+[Unit]
+Description=평일 20:00 조건 지켜보기 중지
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 20:00:00
+Persistent=true
+Unit=trading-stop.service
+
+[Install]
+WantedBy=timers.target
